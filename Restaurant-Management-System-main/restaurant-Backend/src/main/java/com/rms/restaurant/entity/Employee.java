@@ -1,5 +1,6 @@
 package com.rms.restaurant.entity;
 
+import com.rms.restaurant.enums.StaffRole;
 import jakarta.persistence.*;
 import lombok.*;
 import java.math.BigDecimal;
@@ -34,7 +35,7 @@ public class Employee {
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
-    private EmployeeRole role;
+    private StaffRole role;
 
     @Column(nullable = false, precision = 12, scale = 2)
     private BigDecimal salary;

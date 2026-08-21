@@ -1,5 +1,7 @@
 package com.rms.restaurant.dto.employee;
 
+import com.rms.restaurant.enums.StaffRole;
+
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
@@ -12,7 +14,7 @@ public record EmployeeResponse(
 
         String phone,
 
-        EmployeeRole role,
+        StaffRole role,
 
         BigDecimal salary,
 

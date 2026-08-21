@@ -43,7 +43,8 @@ public class OrderService {
             MenuItem menuItem = menuItemRepository.findById(itemDto.getMenuItemId())
                     .orElseThrow(() -> new RuntimeException("Menu item not found"));
 
-            BigDecimal subtotal = menuItem.getPrice().multiply(BigDecimal.valueOf(itemDto.getQuantity()));
+            // Line 46 ကို အောက်ပါအတိုင်း ပြောင်းရေးပေးပါ -
+            BigDecimal subtotal = BigDecimal.valueOf(menuItem.getPrice()).multiply(BigDecimal.valueOf(itemDto.getQuantity()));
             totalAmount = totalAmount.add(subtotal);
 
             OrderItem orderItem = OrderItem.builder()

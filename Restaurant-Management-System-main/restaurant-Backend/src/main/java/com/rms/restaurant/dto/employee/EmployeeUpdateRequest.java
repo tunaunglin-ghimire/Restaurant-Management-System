@@ -1,5 +1,6 @@
 package com.rms.restaurant.dto.employee;
 
+import com.rms.restaurant.enums.StaffRole;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
@@ -20,7 +21,8 @@ public record EmployeeUpdateRequest(
         String phone,
 
         @NotNull(message = "Role is required")
-        EmployeeRole role,
+        StaffRole role,
+
 
         @NotNull(message = "Salary is required")
         @Positive(message = "Salary must be greater than zero")

@@ -7,14 +7,14 @@ import java.time.LocalDateTime;
 
 @Entity
 @Table(name = "menu_item")
-@Getter
-@Setter
+
 
 @Builder
 
 public class MenuItem{
 
     @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "menu_item_id")
     private Long menuItemId;
      @Column(name = "item_name", nullable = false)
@@ -43,7 +43,7 @@ public class MenuItem{
         return menuItemId;
     }
 
-    public void setMeniItemId(Long menuItemId){
+    public void setMenuiItemId(Long menuItemId){
 
         this.menuItemId = menuItemId;
     }
