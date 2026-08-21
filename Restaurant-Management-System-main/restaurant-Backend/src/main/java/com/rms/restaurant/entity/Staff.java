@@ -1,5 +1,6 @@
 package com.rms.restaurant.entity;
 
+import com.rms.restaurant.enums.StaffRole;
 import jakarta.persistence.*;
 import java.time.LocalDateTime;
 
@@ -17,7 +18,7 @@ public class Staff {
     @Column(nullable = false, unique = true)
     private String email;
 
-    private double phone;
+    private String phone;
 
     @Enumerated(EnumType.STRING)
     private StaffRole role;
@@ -28,7 +29,7 @@ public class Staff {
     public Staff() {
     }
 
-    public Staff(Long staffId, String name, String email, double phone, StaffRole role, double salary) {
+    public Staff(Long staffId, String name, String email, String phone, StaffRole role, double salary) {
         this.staffId = staffId;
         this.name = name;
         this.email = email;
