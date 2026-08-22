@@ -18,6 +18,7 @@ public class StaffController {
 
     @PostMapping
     public Staff createStaff(@RequestBody Staff staff) {
+
         return staffService.saveStaff(staff);
     }
 

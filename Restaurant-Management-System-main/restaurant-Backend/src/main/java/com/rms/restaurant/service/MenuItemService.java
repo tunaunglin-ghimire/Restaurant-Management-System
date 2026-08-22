@@ -35,7 +35,18 @@ public class MenuItemService {
     }
 
     public void deleteMenuItem(Long menuItemId){
+
         menuItemRepository.deleteById(menuItemId);
+    }
+
+    public MenuItem updateMenuItem(Long menuItemId, MenuItem updatedMenuItem){
+        return menuItemRepository.findById(menuItemId).map(existingItem -> {
+            existingItem.setItemName(updatedMenuItem.getItemName());
+            existingItem.setPrice(updatedMenuItem.getPrice());
+            existingItem.setCategory(updatedMenuItem.getCategory());
+            existingItem.setAvailabilityStatus(updatedMenuItem.getAvailabilityStatus());
+            return  menuItemRepository.save(existingItem);
+        }).orElseThrow(() -> new RuntimeException("MenuItem not found with id:" + menuItemId));
     }
 }
 
