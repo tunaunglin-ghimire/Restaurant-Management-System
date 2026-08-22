@@ -29,6 +29,19 @@ public class StaffService {
         return staffRepository.save(staff);
     }
 
+    public Staff updateStaff(Long staffId, Staff staffDetails) {
+        Staff existingStaff = staffRepository.findById(staffId)
+                .orElseThrow(() -> new RuntimeException("Staff not found with id: " + staffId));
+
+        existingStaff.setName(staffDetails.getStaffName());
+        existingStaff.setEmail(staffDetails.getEmail());
+        existingStaff.setPhone(staffDetails.getPhone());
+        existingStaff.setRole(staffDetails.getRole());
+        existingStaff.setSalary(staffDetails.getSalary());
+
+        return staffRepository.save(existingStaff);
+    }
+
     public void deleteStaff(Long staffId){
         staffRepository.deleteById(staffId);
     }
