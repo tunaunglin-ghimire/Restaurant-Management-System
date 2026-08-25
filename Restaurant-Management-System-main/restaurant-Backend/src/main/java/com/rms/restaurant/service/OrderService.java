@@ -6,6 +6,8 @@ import com.rms.restaurant.entity.*;
 import com.rms.restaurant.enums.OrderStatus;
 import com.rms.restaurant.repository.*;
 import lombok.RequiredArgsConstructor;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.messaging.simp.SimpMessagingTemplate;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -21,6 +23,9 @@ public class OrderService {
     private final TableRepository tableRepository;
     private final StaffRepository staffRepository;
     private final MenuItemRepository menuItemRepository;
+    private final SimpMessagingTemplate messagingTemplate;  //by hein
+
+
 
     @Transactional
     public Order createOrder(OrderRequestDTO request) {
@@ -61,7 +66,10 @@ public class OrderService {
         order.setOrderItems(orderItems);
         order.setTotalAmount(totalAmount);
 
-        return orderRepository.save(order);
+        Order savedOrder = orderRepository.save(order);  //by Hein
+
+        messagingTemplate.convertAndSend("/topic/orders", savedOrder);  //By Hein
+        return  savedOrder;  //By Hein
     }
 
     public List<Order> getAllOrders() {
@@ -77,6 +85,10 @@ public class OrderService {
     public Order updateOrderStatus(Long id, OrderStatus status) {
         Order order = getOrderById(id);
         order.setOrderStatus(status);
-        return orderRepository.save(order);
+
+        Order updatedOrder = orderRepository.save(order);  //By Hein
+        messagingTemplate.convertAndSend("/topic/order-status", updatedOrder); //By Hein
+
+        return updatedOrder; //By Hein
     }
 }
