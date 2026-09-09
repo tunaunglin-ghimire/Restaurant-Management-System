@@ -4,6 +4,7 @@ package com.rms.restaurant.controller;
 import com.rms.restaurant.dto.employee.EmployeeCreateRequest;
 import com.rms.restaurant.dto.employee.EmployeeResponse;
 import com.rms.restaurant.dto.employee.EmployeeUpdateRequest;
+import com.rms.restaurant.dto.employee.StatusRequest;
 import com.rms.restaurant.service.EmployeeService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -75,5 +76,18 @@ public class EmployeeController {
         employeeService.deleteEmployee(id);
 
         return ResponseEntity.noContent().build();
+    }
+    @PatchMapping("/{id}/status")
+    public ResponseEntity<EmployeeResponse> updateEmployeeStatus(
+            @PathVariable Long id,
+            @RequestBody StatusRequest request
+    ) {
+
+        return ResponseEntity.ok(
+                employeeService.updateEmployeeStatus(
+                        id,
+                        request.enabled()
+                )
+        );
     }
 }

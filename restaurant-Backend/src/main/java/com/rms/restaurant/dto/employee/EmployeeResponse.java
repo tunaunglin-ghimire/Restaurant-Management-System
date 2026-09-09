@@ -1,11 +1,12 @@
 package com.rms.restaurant.dto.employee;
 
-import com.rms.restaurant.entity.EmployeeRole;
+import com.rms.restaurant.enums.Role;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
 public record EmployeeResponse(
+
         Long id,
 
         String name,
@@ -14,13 +15,17 @@ public record EmployeeResponse(
 
         String phone,
 
-        EmployeeRole role,
-
         BigDecimal salary,
+
+        String username,
+
+        Role role,
+
+        boolean enabled,
 
         LocalDateTime createdAt,
 
         LocalDateTime updatedAt
-) {
 
+) {
 }

@@ -2,17 +2,17 @@ package com.rms.restaurant.service;
 
 import com.rms.restaurant.entity.RestaurantTable;
 import com.rms.restaurant.repository.TableRepository;
-import org.springframework.beans.factory.annotation.Autowired;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
 import java.util.Optional;
 
 @Service
+@RequiredArgsConstructor
 public class TableService {
 
-    @Autowired
-    private TableRepository tableRepository;
+    private final TableRepository tableRepository;
 
     public List<RestaurantTable> getAllTables() {
         return tableRepository.findAll();
@@ -29,4 +29,5 @@ public class TableService {
     public void deleteTable(Long id) {
         tableRepository.deleteById(id);
     }
+
 }

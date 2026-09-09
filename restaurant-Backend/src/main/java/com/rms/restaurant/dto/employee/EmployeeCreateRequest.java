@@ -1,10 +1,7 @@
 package com.rms.restaurant.dto.employee;
 
-import com.rms.restaurant.entity.EmployeeRole;
-import jakarta.validation.constraints.Email;
-import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.NotNull;
-import jakarta.validation.constraints.Positive;
+import com.rms.restaurant.enums.Role;
+import jakarta.validation.constraints.*;
 
 import java.math.BigDecimal;
 
@@ -20,12 +17,20 @@ public record EmployeeCreateRequest(
         @NotBlank(message = "Phone number is required")
         String phone,
 
-        @NotNull(message = "Role is required")
-        EmployeeRole role,
-
         @NotNull(message = "Salary is required")
         @Positive(message = "Salary must be greater than zero")
-        BigDecimal salary
+        BigDecimal salary,
 
+        @NotBlank(message = "Username is required")
+        String username,
+
+        @NotBlank(message = "Password is required")
+        @Size(min = 6, message = "Password must be at least 6 characters")
+        String password,
+
+        @NotNull(message = "Role is required")
+        Role role,
+
+        Boolean enabled
 ) {
 }
