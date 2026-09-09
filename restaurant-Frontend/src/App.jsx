@@ -1,8 +1,19 @@
-import AppRoutes from "./routes/AppRoutes"
+import AppRoutes from "./routes/AppRoutes";
+import { Toaster } from "react-hot-toast";
 
 function App() {
+  return (
+    <>
+      <Toaster
+        position="top-right"
+        toastOptions={{
+          duration: 3000,
+        }}
+      />
 
-  return <AppRoutes />
+      <AppRoutes />
+    </>
+  );
 }
 
-export default App
+export default App;

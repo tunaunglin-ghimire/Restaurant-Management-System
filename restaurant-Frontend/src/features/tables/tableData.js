@@ -1,0 +1,73 @@
+export const tableStatuses = [
+  'All',
+  'Available',
+  'Occupied',
+  'Reserved',
+]
+
+export const initialTables = [
+  {
+    id: 1,
+    name: 'Table 1',
+    seats: 2,
+    status: 'Available',
+    location: 'Window',
+    currentOrder: null,
+  },
+  {
+    id: 2,
+    name: 'Table 2',
+    seats: 4,
+    status: 'Occupied',
+    location: 'Main Hall',
+    currentOrder: '#ORD-1024',
+  },
+  {
+    id: 3,
+    name: 'Table 3',
+    seats: 4,
+    status: 'Available',
+    location: 'Main Hall',
+    currentOrder: null,
+  },
+  {
+    id: 4,
+    name: 'Table 4',
+    seats: 6,
+    status: 'Occupied',
+    location: 'Main Hall',
+    currentOrder: '#ORD-1028',
+  },
+  {
+    id: 5,
+    name: 'Table 5',
+    seats: 2,
+    status: 'Reserved',
+    location: 'Window',
+    currentOrder: null,
+  },
+  {
+    id: 6,
+    name: 'Table 6',
+    seats: 8,
+    status: 'Available',
+    location: 'Private Area',
+    currentOrder: null,
+  },
+  {
+    id: 7,
+    name: 'Table 7',
+    seats: 4,
+    status: 'Available',
+    location: 'Main Hall',
+    currentOrder: null,
+  },
+  {
+    id: 8,
+    name: 'Table 8',
+    seats: 6,
+    status: 'Reserved',
+    location: 'Private Area',
+    currentOrder: null,
+  },
+]
